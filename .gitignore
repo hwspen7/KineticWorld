@@ -26,5 +26,3 @@ configs/_tmp_*.yaml
 /docs/
 /p4.patch
 
-/KineticWorld_Environment.txt
-/KineticWorld_Experiment_Record_*.txt
