@@ -304,4 +304,4 @@ tools/                     Supporting utilities
 
 ## License
 
-See [LICENSE](https://www.google.com/search?q=LICENSE) for repository terms and required notices. Third-party datasets, pretrained weights, and libraries remain under their own licenses. Review [THIRD\_PARTY.md](https://www.google.com/search?q=THIRD_PARTY.md) before downloading assets, redistributing data, or publishing outputs.
+See [LICENSE](LICENSE) for repository terms and required notices. Third-party datasets, pretrained weights, and libraries remain under their own licenses. Review [THIRD_PARTY.md](THIRD_PARTY.md) before downloading assets, redistributing data, or publishing outputs.
