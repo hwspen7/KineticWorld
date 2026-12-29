@@ -64,32 +64,77 @@ The gallery plays all four exported videos directly. Click **Explore** on any ca
 ## Architecture
 
 ```mermaid
-flowchart TB
-    A(["Calibrated Sensor Sequence<br/>AV2 · PandaSet · HW4"]) --> B["Frame Sync & SE(3) Ego Poses"]
-    B --> C["Multi-Modal Depth Fusion<br/>LiDAR · Depth Anything V2"]
+flowchart LR
+    subgraph ING["Sensor & Runtime"]
+        direction TB
+        A["Sensor Logs<br/>AV2 · PandaSet · HW4"]
+        B["Frame Decode & Sync"]
+        C["Calibration & SE(3)"]
+        T["Causal Snapshots"]
+        Q["Deadline Scheduling"]
+        A --> B --> C --> T --> Q
+    end
 
-    C --> D["Static Spatial Mapping<br/>Streaming 3D Gaussians"]
-    C --> E["Dynamic Scene & OBB Carving<br/>Custom CUDA Carving"]
+    subgraph REC["3D / 4D Reconstruction"]
+        direction TB
+        G["Depth Fusion<br/>LiDAR + DA-V2"]
+        U["Backprojection<br/>XYZ · RGB · Radius"]
+        O["OBB Separation"]
+        S["Static World<br/>Voxel Fusion"]
+        D["Dynamic Objects<br/>Track Memory"]
+        V["Versioned Scene"]
+        G --> U --> O
+        O --> S --> V
+        O --> D --> V
+    end
 
-    D --> F[("Persistent World Archive<br/>.rvworld · Chunked LOD · WAL")]
-    E --> F
+    subgraph CAP["Native Capture"]
+        direction TB
+        R["CUDA Rasterizer"]
+        C2["Scene Composition<br/>Sky · Ground · Ego"]
+        F["Difix Refinement"]
+        DR["Drive MP4"]
+        R --> C2 --> F --> DR
+    end
 
-    D --> G["Custom CUDA 12.8 Rasterizer<br/>Metal / PyTorch Parity"]
-    E --> G
-    F --> G
+    subgraph STORE["World Storage"]
+        direction TB
+        H["Historical Recorder<br/>Checkpoints · Ticks"]
+        W[("World Archive<br/>NPZ · Optional LOD/WAL")]
+        H --> W
+    end
 
-    G --> H["Composition & Difix3D+ Refiner<br/>Sky · Mosaic · 1-Step Cleanup"]
-    H --> I["Native 4K Videos<br/>Drive · Atlas · Dynamics · Evolution"]
-    G --> J["Interactive 3D / 4D Viewer<br/>Direct Archived Splat View"]
-    F --> K["Gaussian Splat Export<br/>Chunked .ply"]
+    subgraph OUT["Export & Inspection"]
+        direction TB
+        RD["World Reader"]
+        PR["CUDA Replay<br/>Camera & Timeline"]
+        DV["Atlas · Dynamics<br/>Evolution"]
+        UI["Interactive Viewer<br/>Static PLY Export"]
+        M["Result Gallery<br/>Manifest · SHA-256"]
+        RD --> PR --> DV --> M
+        RD --> UI
+    end
 
-    classDef store stroke:#7C3AED,stroke-width:2px
-    classDef kernel stroke:#65A30D,stroke-width:2px
-    classDef refiner stroke:#0D9488,stroke-width:2px
+    ING --> REC
+    REC --> CAP
+    REC --> STORE
+    STORE --> OUT
+    CAP -. Drive .-> OUT
 
-    class F store
-    class E,G kernel
-    class C,H refiner
+    classDef runtime stroke:#2563EB,stroke-width:2px
+    classDef geometry stroke:#0D9488,stroke-width:2px
+    classDef storage stroke:#7C3AED,stroke-width:2px
+    classDef rendering stroke:#65A30D,stroke-width:2px
+
+    class T,Q,V runtime
+    class G,U,O,S,D geometry
+    class H,W,RD storage
+    class R,C2,F,PR rendering
+    style ING fill:none,stroke:#64748B,stroke-width:1px
+    style REC fill:none,stroke:#64748B,stroke-width:1px
+    style CAP fill:none,stroke:#64748B,stroke-width:1px
+    style STORE fill:none,stroke:#64748B,stroke-width:1px
+    style OUT fill:none,stroke:#64748B,stroke-width:1px
 ```
 
 - **Geometry:** Calibrated multi-camera imagery fused with LiDAR depth and learned depth completion (Depth Anything V2) in the validated Argoverse 2 pipeline.
