@@ -4,11 +4,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from reality_view.data.harness import FutureFrameAccess
-from reality_view.data.harness import ReplayHarness
-from reality_view.geometry.se3 import PoseTrack
-from reality_view.geometry.se3 import se3_inv
-from reality_view.geometry.se3 import transform_points
+from kineticworld.data.harness import FutureFrameAccess
+from kineticworld.data.harness import ReplayHarness
+from kineticworld.geometry.se3 import PoseTrack
+from kineticworld.geometry.se3 import se3_inv
+from kineticworld.geometry.se3 import transform_points
 
 LOG = Path(
     os.environ.get("RV_TEST_LOG", "~/data/av2/d5fa4d54-74ba-369c-a758-636441ad7f07")

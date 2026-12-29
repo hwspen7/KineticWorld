@@ -15,16 +15,16 @@ LOG = Path(
     not (torch.backends.mps.is_available() and LOG.exists()), reason="needs MPS + AV2 log"
 )
 def test_retexture_metal_matches_torch():
-    from reality_view.rendering.composition.projective_texture import TextureViews
-    from reality_view.rendering.composition.projective_texture import _retexture_torch
-    from reality_view.rendering.composition.projective_texture import retexture
-    from reality_view.data.harness import ReplayHarness
-    from reality_view.geometry.camera import OrbitCamera
-    from reality_view.geometry.camera import intrinsics_from_fov
-    from reality_view.geometry.se3 import se3_inv
-    from reality_view.reconstruction.gaussian.oracle import LidarOracleSource
-    from reality_view.rendering.gaussian.raster_metal import render
-    from reality_view.mapping.stream_map import StreamingGaussianMap
+    from kineticworld.rendering.composition.projective_texture import TextureViews
+    from kineticworld.rendering.composition.projective_texture import _retexture_torch
+    from kineticworld.rendering.composition.projective_texture import retexture
+    from kineticworld.data.harness import ReplayHarness
+    from kineticworld.geometry.camera import OrbitCamera
+    from kineticworld.geometry.camera import intrinsics_from_fov
+    from kineticworld.geometry.se3 import se3_inv
+    from kineticworld.reconstruction.gaussian.oracle import LidarOracleSource
+    from kineticworld.rendering.gaussian.raster_metal import render
+    from kineticworld.mapping.stream_map import StreamingGaussianMap
 
     dev = torch.device("mps")
     h = ReplayHarness(LOG, realtime=False, decode_scale=2, max_ticks=21)

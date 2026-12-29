@@ -1,7 +1,7 @@
 """Adversarial render quality-10 evidence tests runnable without torch."""
 
 import copy
-from reality_view.evaluation.quality_evidence import soak_checks
+from kineticworld.evaluation.quality_evidence import soak_checks
 
 
 def _valid():

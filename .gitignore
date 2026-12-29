@@ -11,7 +11,7 @@ runs/
 graphify-out/
 docs/videos/
 models/
-reality_view.egg-info/
+kineticworld.egg-info/
 *.egg-info/
 scratch_dbg/
 .env

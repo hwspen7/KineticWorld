@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from reality_view.data.harness import FrameSet
-from reality_view.runtime.pipeline import (
+from kineticworld.data.harness import FrameSet
+from kineticworld.runtime.pipeline import (
     CausalDataView,
     CausalInputSnapshot,
     CausalViolationError,
@@ -36,11 +36,11 @@ from reality_view.runtime.pipeline import (
     SchedulerPolicy,
     seal_immutable_array,
 )
-from reality_view.runtime.system.profiler import Profiler
-from reality_view.runtime.system.worker import BoundedDaemonExecutor
-from reality_view.mapping.stream_map import Gaussians
-from reality_view.mapping.stream_map import StreamingGaussianMap
-from reality_view.evaluation.qualify_runtime import evaluate_qualification_gates
+from kineticworld.runtime.system.profiler import Profiler
+from kineticworld.runtime.system.worker import BoundedDaemonExecutor
+from kineticworld.mapping.stream_map import Gaussians
+from kineticworld.mapping.stream_map import StreamingGaussianMap
+from kineticworld.evaluation.qualify_runtime import evaluate_qualification_gates
 
 LOG = Path(os.environ.get("RV_TEST_LOG", ""))
 
@@ -313,7 +313,7 @@ def test_p7_1_r02_atomic_batch_archive_no_partial_commit_or_rollback_leak(tmp_pa
         return orig_savez(file, *args, **kwargs)
 
     # Enqueue a batch of 2 chunks triggering 2 spills (second fails -> batch 202 must leave no orphan spill_000001!)
-    import reality_view.mapping.stream_map as sm_mod
+    import kineticworld.mapping.stream_map as sm_mod
 
     try:
         np.savez = _fail_second_savez  # type: ignore[assignment]
@@ -434,8 +434,8 @@ def test_p7_1_r03_full_queue_slow_hung_worker_and_export_integrity(tmp_path):
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path('.').resolve() / 'src'))
-from reality_view.cli import capture as run_live
-import reality_view.runtime.pipeline.recorder as rec
+from kineticworld.cli import capture as run_live
+import kineticworld.runtime.pipeline.recorder as rec
 
 def _boom(*a, **kw):
     raise RuntimeError("injected world export failure")

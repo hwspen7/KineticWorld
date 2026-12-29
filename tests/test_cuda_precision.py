@@ -5,7 +5,7 @@ TF32 was on once and gave ~0.8 m projection error at 4 km (scrambled map, vertic
 import pytest
 import torch
 
-from reality_view.runtime.system.device import pick_device
+from kineticworld.runtime.system.device import pick_device
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA only")

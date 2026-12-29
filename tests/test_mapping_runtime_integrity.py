@@ -11,14 +11,14 @@ import numpy as np
 import pytest
 import torch
 
-from reality_view.geometry.camera import intrinsics_from_fov
-from reality_view.geometry.camera import look_at
-from reality_view.runtime.pipeline.causal import CausalEnforcer
-from reality_view.runtime.pipeline.causal import CausalViolationError
-from reality_view.runtime.pipeline.snapshot import SceneSnapshot
-from reality_view.runtime.pipeline.snapshot import validate_scene_snapshot
-from reality_view.runtime.pipeline.versioning import SceneVersionManager
-from reality_view.mapping.spatial import (
+from kineticworld.geometry.camera import intrinsics_from_fov
+from kineticworld.geometry.camera import look_at
+from kineticworld.runtime.pipeline.causal import CausalEnforcer
+from kineticworld.runtime.pipeline.causal import CausalViolationError
+from kineticworld.runtime.pipeline.snapshot import SceneSnapshot
+from kineticworld.runtime.pipeline.snapshot import validate_scene_snapshot
+from kineticworld.runtime.pipeline.versioning import SceneVersionManager
+from kineticworld.mapping.spatial import (
     ChunkKey,
     CorruptChunkError,
     HierarchicalResidencyManager,
@@ -30,10 +30,10 @@ from reality_view.mapping.spatial import (
     StreamingConsistencyError,
     ViewDrivenStreamer,
 )
-from reality_view.mapping.stream_map import Gaussians
-from reality_view.mapping.stream_map import StreamingGaussianMap
-from reality_view.evaluation import qualify_runtime
-from reality_view.evaluation import qualify_mapping
+from kineticworld.mapping.stream_map import Gaussians
+from kineticworld.mapping.stream_map import StreamingGaussianMap
+from kineticworld.evaluation import qualify_runtime
+from kineticworld.evaluation import qualify_mapping
 
 
 class _FakeEv:

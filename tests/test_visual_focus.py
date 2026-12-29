@@ -7,8 +7,8 @@ import types
 import unittest
 from pathlib import Path
 import numpy as np
-from reality_view.export import results
-from reality_view.export.visual_focus import (
+from kineticworld.export import results
+from kineticworld.export.visual_focus import (
     detail_views,
     detail_tour,
     footprint_focus,
@@ -141,7 +141,7 @@ class VisualFocusTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg required")
     def test_extended_videos_keep_every_recorded_tick_and_final_tour_is_historical(self):
-        from reality_view.export import scene_renderer as engine
+        from kineticworld.export import scene_renderer as engine
 
         xyz = np.array([[1, 0, 0], [2, 1, 1], [3, 0, 0]], np.float32)
         cloud = engine.Cloud(

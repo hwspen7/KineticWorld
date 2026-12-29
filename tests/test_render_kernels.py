@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 import torch
 
-from reality_view.native.cuda_boxes_ops import cuda_chunk_segment_sigs
-from reality_view.native.cuda_boxes_ops import cuda_completion_lookup
+from kineticworld.native.cuda_boxes_ops import cuda_chunk_segment_sigs
+from kineticworld.native.cuda_boxes_ops import cuda_completion_lookup
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
@@ -124,10 +124,10 @@ def test_p11_glass_cramer_3x3_matches_linalg_solve():
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")
 def test_p11_render_parts_with_occl_matches_single_tensor_render():
-    from reality_view.runtime.pipeline.camera_rig import apply_drone_occlusion
-    from reality_view.rendering.gaussian.raster_metal import render
-    from reality_view.rendering.gaussian.raster_metal import render_parts
-    from reality_view.mapping.stream_map import Gaussians
+    from kineticworld.runtime.pipeline.camera_rig import apply_drone_occlusion
+    from kineticworld.rendering.gaussian.raster_metal import render
+    from kineticworld.rendering.gaussian.raster_metal import render_parts
+    from kineticworld.mapping.stream_map import Gaussians
 
     dev = torch.device("cuda")
     torch.manual_seed(11)

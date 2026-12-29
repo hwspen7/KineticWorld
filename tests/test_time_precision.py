@@ -3,8 +3,8 @@ Gaussians at a float32 rounding step, and object poses were extrapolated with se
 
 import torch
 
-from reality_view.mapping.stream_map import Gaussians
-from reality_view.mapping.stream_map import StreamingGaussianMap
+from kineticworld.mapping.stream_map import Gaussians
+from kineticworld.mapping.stream_map import StreamingGaussianMap
 
 
 def test_map_age_uses_float64():

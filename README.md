@@ -164,11 +164,13 @@ python -m pip install -e ".[dev]"
 Verify the setup:
 
 ```bash
-python -m reality_view --help
+python -m kineticworld --help
 python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 ffmpeg -version
 ffprobe -version
 ```
+
+The installed command is `kineticworld`; `python -m kineticworld` provides the same interface. Set `KINETICWORLD_HOME` to the checkout path only when automatic project-root detection is not sufficient.
 
 The native CUDA extension compiles automatically on first run. Datasets and pretrained weights are not bundled and must be downloaded separately from their original providers.
 
@@ -179,7 +181,7 @@ The native CUDA extension compiles automatically on first run. Datasets and pret
 Download an Argoverse 2 Sensor Dataset log. Replace `LOG_ID` with a valid log UUID and match its dataset split.
 
 ```bash
-python -m reality_view download-av2 --log-id LOG_ID --split val --output data/av2
+python -m kineticworld download-av2 --log-id LOG_ID --split val --output data/av2
 ```
 
 If the log is already on disk, point directly to its directory. A complete log needs synchronized camera frames, calibration, and ego poses. The validated AV2 profile uses the LiDAR-assisted geometry path, so make sure your log includes LiDAR data and annotations.
@@ -189,7 +191,7 @@ If the log is already on disk, point directly to its directory. A complete log n
 Generate a local 4K config from the 16 GB AV2 profile without modifying the checked-in template:
 
 ```bash
-python -c "from pathlib import Path; import yaml; p=Path('configs/reality_view_av2_16g.yaml'); c=yaml.safe_load(p.read_text(encoding='utf-8')); c.update(render_w=3840, render_h=2160, record_wh=[3840,2160]); Path('configs/_tmp_capture_4k.yaml').write_text(yaml.safe_dump(c, sort_keys=False), encoding='utf-8')"
+python -c "from pathlib import Path; import yaml; p=Path('configs/kineticworld_av2_16g.yaml'); c=yaml.safe_load(p.read_text(encoding='utf-8')); c.update(render_w=3840, render_h=2160, record_wh=[3840,2160]); Path('configs/_tmp_capture_4k.yaml').write_text(yaml.safe_dump(c, sort_keys=False), encoding='utf-8')"
 ```
 
 On GPUs with less memory, keep the default profile resolution or lower the render dimensions. Capture settings control the original recording resolution, while derived exports default to 3840 × 2160 and can be overridden independently with `--width`.
@@ -197,7 +199,7 @@ On GPUs with less memory, keep the default profile resolution or lower the rende
 ### 3. Reconstruct and Export
 
 ```bash
-python -m reality_view export capture --config configs/_tmp_capture_4k.yaml --log-path data/av2/LOG_ID --output results --name drive_01
+python -m kineticworld export capture --config configs/_tmp_capture_4k.yaml --log-path data/av2/LOG_ID --output results --name drive_01
 ```
 
 This runs reconstruction, writes the recording and world archive, renders all four views, and builds the gallery automatically. Open `results/index.html` to watch the exported videos without starting a server.
@@ -205,7 +207,7 @@ This runs reconstruction, writes the recording and world archive, renders all fo
 ### 4. Explore the Reconstructed World
 
 ```bash
-python -m reality_view export view --output results --port 8767 --open
+python -m kineticworld export view --output results --port 8767 --open
 ```
 
 This opens the local gallery at `http://127.0.0.1:8767/`. Click **Explore** on any card to launch the interactive 3D viewer, and keep the terminal process running while you browse.
@@ -246,19 +248,19 @@ results/
 Re-export a previous capture without running reconstruction again:
 
 ```bash
-python -m reality_view export existing --run PATH_TO_RUN --world PATH_TO_WORLD --output results --name drive_02
+python -m kineticworld export existing --run PATH_TO_RUN --world PATH_TO_WORLD --output results --name drive_02
 ```
 
 Batch-export a folder of capture pairs (each containing `run/` and `world/`):
 
 ```bash
-python -m reality_view export batch --data PATH_TO_CAPTURES --output results
+python -m kineticworld export batch --data PATH_TO_CAPTURES --output results
 ```
 
 Export the final static map as a standard Gaussian-splat PLY file:
 
 ```bash
-python -m reality_view export-world --world results/drive_01/world --out drive_01.ply --chunked
+python -m kineticworld export-world --world results/drive_01/world --out drive_01.ply --chunked
 ```
 
 ## Validation
@@ -286,7 +288,7 @@ Source timeline cadence (20 Hz) and video playback rate are separate from recons
 
 ```text
 configs/                   Capture configurations
-src/reality_view/
+src/kineticworld/
   cli/                     Command-line interfaces
   data/                    Sensor-log loading and synchronization
   geometry/                Geometric operations

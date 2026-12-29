@@ -18,14 +18,14 @@ import numpy as np
 import pytest
 import torch
 
-from reality_view.rendering.composition.ground_mosaic import GroundMosaic
-from reality_view.rendering.composition.sky_panorama import SkyPanorama
-from reality_view.rendering.composition.vehicle_completion import VehicleCompletion
-from reality_view.data.harness import FrameSet
-from reality_view.data.harness import FutureFrameAccess
-from reality_view.data.harness import ReplayHarness
-from reality_view.geometry.se3 import PoseTrack
-from reality_view.runtime.pipeline import (
+from kineticworld.rendering.composition.ground_mosaic import GroundMosaic
+from kineticworld.rendering.composition.sky_panorama import SkyPanorama
+from kineticworld.rendering.composition.vehicle_completion import VehicleCompletion
+from kineticworld.data.harness import FrameSet
+from kineticworld.data.harness import FutureFrameAccess
+from kineticworld.data.harness import ReplayHarness
+from kineticworld.geometry.se3 import PoseTrack
+from kineticworld.runtime.pipeline import (
     CausalEnforcer,
     CausalInputSnapshot,
     CausalViolationError,
@@ -43,13 +43,13 @@ from reality_view.runtime.pipeline import (
     save_final_world,
     save_tick_world,
 )
-from reality_view.runtime.system.profiler import Profiler
-from reality_view.reconstruction.gaussian.camera_source import CameraOnlySource
-from reality_view.reconstruction.gaussian.oracle import LidarOracleSource
-from reality_view.mapping.stream_map import Gaussians
-from reality_view.mapping.stream_map import MapSnapshot
-from reality_view.mapping.stream_map import StreamingGaussianMap
-from reality_view.cli import capture as run_live
+from kineticworld.runtime.system.profiler import Profiler
+from kineticworld.reconstruction.gaussian.camera_source import CameraOnlySource
+from kineticworld.reconstruction.gaussian.oracle import LidarOracleSource
+from kineticworld.mapping.stream_map import Gaussians
+from kineticworld.mapping.stream_map import MapSnapshot
+from kineticworld.mapping.stream_map import StreamingGaussianMap
+from kineticworld.cli import capture as run_live
 
 REPO = Path(__file__).resolve().parents[1]
 LOG = Path(
@@ -704,7 +704,7 @@ def test_p6_consecutive_startup_shutdown_and_world_export(tmp_path, monkeypatch)
         proc = subprocess.run(
             [
                 sys.executable,
-                str(REPO / "src/reality_view/cli/export_world.py"),
+                str(REPO / "src/kineticworld/cli/export_world.py"),
                 "--world",
                 str(world_dir),
                 "--out",

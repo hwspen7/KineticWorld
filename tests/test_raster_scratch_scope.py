@@ -5,9 +5,9 @@ import weakref
 
 import unittest
 
-from reality_view.rendering.gaussian.raster_scratch import clear_raster_scratch
-from reality_view.rendering.gaussian.raster_scratch import get_raster_scratch
-from reality_view.rendering.gaussian.raster_scratch import raster_scratch_scope
+from kineticworld.rendering.gaussian.raster_scratch import clear_raster_scratch
+from kineticworld.rendering.gaussian.raster_scratch import get_raster_scratch
+from kineticworld.rendering.gaussian.raster_scratch import raster_scratch_scope
 
 
 class Buffer:

@@ -8,11 +8,11 @@ import time
 import pytest
 import torch
 
-from reality_view.runtime.pipeline.snapshot import SceneSnapshot
-from reality_view.runtime.pipeline.versioning import CudaEventError
-from reality_view.runtime.pipeline.versioning import SceneVersionManager
-from reality_view.mapping.stream_map import StreamingGaussianMap
-from reality_view.evaluation.qualify_runtime import evaluate_qualification_gates
+from kineticworld.runtime.pipeline.snapshot import SceneSnapshot
+from kineticworld.runtime.pipeline.versioning import CudaEventError
+from kineticworld.runtime.pipeline.versioning import SceneVersionManager
+from kineticworld.mapping.stream_map import StreamingGaussianMap
+from kineticworld.evaluation.qualify_runtime import evaluate_qualification_gates
 
 # ---------------------------------------------------------------------------
 # spatial mapping-00A: Archive commit vs close admission state machine

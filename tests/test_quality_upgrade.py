@@ -12,18 +12,18 @@ from types import SimpleNamespace
 import tempfile
 import unittest
 
-from reality_view.evaluation.focused_evidence import atomic_json
-from reality_view.evaluation.focused_evidence import append_post_session
-from reality_view.evaluation.focused_evidence import fingerprint
-from reality_view.evaluation.focused_evidence import same_samples
-from reality_view.evaluation.focused_evidence import strict_rss_series
+from kineticworld.evaluation.focused_evidence import atomic_json
+from kineticworld.evaluation.focused_evidence import append_post_session
+from kineticworld.evaluation.focused_evidence import fingerprint
+from kineticworld.evaluation.focused_evidence import same_samples
+from kineticworld.evaluation.focused_evidence import strict_rss_series
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def recorder_method(name):
     tree = ast.parse(
-        (ROOT / "src/reality_view/runtime/pipeline/recorder.py").read_text(encoding="utf-8")
+        (ROOT / "src/kineticworld/runtime/pipeline/recorder.py").read_text(encoding="utf-8")
     )
     cls = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "FrameRecorder")
     fn = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == name)
@@ -31,7 +31,7 @@ def recorder_method(name):
     module = ast.fix_missing_locations(ast.Module(body=[future, fn], type_ignores=[]))
     names = {}
     exec(
-        compile(module, str(ROOT / "src/reality_view/runtime/pipeline/recorder.py"), "exec"), names
+        compile(module, str(ROOT / "src/kineticworld/runtime/pipeline/recorder.py"), "exec"), names
     )
     return names[name]
 

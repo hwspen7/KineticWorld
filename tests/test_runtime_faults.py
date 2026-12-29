@@ -29,13 +29,13 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from reality_view.rendering.composition.ground_mosaic import GroundMosaic
-from reality_view.rendering.composition.projective_texture import TextureMemory
-from reality_view.rendering.composition.sky_panorama import SkyPanorama
-from reality_view.rendering.composition.vehicle_completion import VehicleCompletion
-from reality_view.data.harness import FrameSet
-from reality_view.data.harness import ReplayHarness
-from reality_view.runtime.pipeline import (
+from kineticworld.rendering.composition.ground_mosaic import GroundMosaic
+from kineticworld.rendering.composition.projective_texture import TextureMemory
+from kineticworld.rendering.composition.sky_panorama import SkyPanorama
+from kineticworld.rendering.composition.vehicle_completion import VehicleCompletion
+from kineticworld.data.harness import FrameSet
+from kineticworld.data.harness import ReplayHarness
+from kineticworld.runtime.pipeline import (
     CausalEnforcer,
     CausalInputSnapshot,
     DeadlineGeometryScheduler,
@@ -53,13 +53,13 @@ from reality_view.runtime.pipeline import (
     TransactionError,
     TransactionState,
 )
-from reality_view.runtime.system.profiler import Profiler
-from reality_view.runtime.system.worker import BoundedDaemonExecutor
-from reality_view.runtime.system.worker import run_supervised_subprocess
-from reality_view.reconstruction.gaussian.oracle_boxes import Boxes
-from reality_view.mapping.stream_map import Gaussians
-from reality_view.mapping.stream_map import ObjectMemory
-from reality_view.mapping.stream_map import StreamingGaussianMap
+from kineticworld.runtime.system.profiler import Profiler
+from kineticworld.runtime.system.worker import BoundedDaemonExecutor
+from kineticworld.runtime.system.worker import run_supervised_subprocess
+from kineticworld.reconstruction.gaussian.oracle_boxes import Boxes
+from kineticworld.mapping.stream_map import Gaussians
+from kineticworld.mapping.stream_map import ObjectMemory
+from kineticworld.mapping.stream_map import StreamingGaussianMap
 
 ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
@@ -372,12 +372,12 @@ def test_p7_00d_real_subprocess_bounded_exit_blocked_worker_and_video(tmp_path):
 import sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path('.').resolve() / 'src'))
-from reality_view.cli import capture as run_live
+from kineticworld.cli import capture as run_live
 
 def hung_update(self, fs):
     time.sleep(60.0)
 
-from reality_view.reconstruction.gaussian.oracle import LidarOracleSource
+from kineticworld.reconstruction.gaussian.oracle import LidarOracleSource
 LidarOracleSource.update = hung_update
 args = run_live.parse_args(['--headless', '--no_record', '--name', 'p7_hung_test'])
 cfg = {
@@ -426,7 +426,7 @@ except run_live._AbandonedWorkerError:
     assert rc != 0
 
     # 3. Broken VideoWriter pipe raises fault cleanly
-    from reality_view.runtime.system.video import VideoWriter
+    from kineticworld.runtime.system.video import VideoWriter
 
     vw = VideoWriter(str(tmp_path / "dummy.mp4"), 20.0, (64, 36))
     if vw.proc is not None:
@@ -664,8 +664,8 @@ def test_p7_00g_causal_snapshot_and_map_cow_isolation():
 
 def test_p7_optimization_numerical_parity():
     """Verify runtime reliability vectorized/fused GPU optimizations match reference math strictly."""
-    from reality_view.rendering.composition.fill import contact_shadows
-    from reality_view.reconstruction.depth.mono_fusion import MonoDepthFusion
+    from kineticworld.rendering.composition.fill import contact_shadows
+    from kineticworld.reconstruction.depth.mono_fusion import MonoDepthFusion
 
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     torch.manual_seed(0)

@@ -7,12 +7,12 @@ import unittest
 import shutil
 import numpy as np
 from PIL import Image
-from reality_view.export.scene_renderer import main
-from reality_view.export.scene_renderer import MODES
-from reality_view.export.scene_renderer import CAMERAS
-from reality_view.export.scene_renderer import read_pairs
-from reality_view.export.scene_renderer import EvidenceError
-from reality_view.export.scene_renderer import World
+from kineticworld.export.scene_renderer import main
+from kineticworld.export.scene_renderer import MODES
+from kineticworld.export.scene_renderer import CAMERAS
+from kineticworld.export.scene_renderer import read_pairs
+from kineticworld.export.scene_renderer import EvidenceError
+from kineticworld.export.scene_renderer import World
 
 
 def fixture(root):

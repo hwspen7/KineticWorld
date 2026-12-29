@@ -13,8 +13,8 @@ if not ROOT.exists():
 
 @pytest.mark.skipif(not ROOT.exists(), reason="needs the Tesla dataset")
 def test_left_turn_is_positive_yaw():
-    from reality_view.data.tesla_log import TeslaLog
-    from reality_view.geometry.se3 import quat_to_rot
+    from kineticworld.data.tesla_log import TeslaLog
+    from kineticworld.geometry.se3 import quat_to_rot
 
     log = TeslaLog(ROOT)
     ts = log.ego_poses.ts

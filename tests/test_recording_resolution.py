@@ -6,8 +6,8 @@ import cv2
 import numpy as np
 import pytest
 
-from reality_view.rendering.viewers.live_view import compose, recording_size
-from reality_view.runtime.pipeline import recorder
+from kineticworld.rendering.viewers.live_view import compose, recording_size
+from kineticworld.runtime.pipeline import recorder
 
 
 def test_recording_size_policy():

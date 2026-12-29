@@ -6,11 +6,11 @@ import weakref
 import pytest
 import torch
 
-from reality_view.native import cuda_kernels
-from reality_view.rendering.gaussian.raster_metal import _cuda_scratch
-from reality_view.rendering.gaussian.raster_metal import render
-from reality_view.rendering.gaussian.raster_metal import render_parts
-from reality_view.rendering.gaussian.raster_scratch import raster_scratch_scope
+from kineticworld.native import cuda_kernels
+from kineticworld.rendering.gaussian.raster_metal import _cuda_scratch
+from kineticworld.rendering.gaussian.raster_metal import render
+from kineticworld.rendering.gaussian.raster_metal import render_parts
+from kineticworld.rendering.gaussian.raster_scratch import raster_scratch_scope
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")

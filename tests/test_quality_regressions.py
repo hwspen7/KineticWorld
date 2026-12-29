@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 import torch
 
-from reality_view.reconstruction.dynamic import (
+from kineticworld.reconstruction.dynamic import (
     CausalHistoryUnavailableError,
     CorruptDynamicRecordError,
     DynamicWorldReader,
@@ -19,16 +19,16 @@ from reality_view.reconstruction.dynamic import (
     DynamicWorldStore,
     yaw_to_rot_np,
 )
-from reality_view.runtime.pipeline.profiles import apply_operating_profile
-from reality_view.runtime.pipeline.profiles import normalize_profile_name
-from reality_view.runtime.pipeline.recorder import save_final_world
-from reality_view.mapping.spatial.persistence import PersistentWorldStore
-from reality_view.reconstruction.gaussian.oracle_boxes import Boxes
-from reality_view.mapping.stream_map import Gaussians
-from reality_view.mapping.stream_map import ObjectMemory
-from reality_view.mapping.stream_map import StreamingGaussianMap
-from reality_view.evaluation import qualify_quality
-from reality_view.evaluation import qualify_dynamic
+from kineticworld.runtime.pipeline.profiles import apply_operating_profile
+from kineticworld.runtime.pipeline.profiles import normalize_profile_name
+from kineticworld.runtime.pipeline.recorder import save_final_world
+from kineticworld.mapping.spatial.persistence import PersistentWorldStore
+from kineticworld.reconstruction.gaussian.oracle_boxes import Boxes
+from kineticworld.mapping.stream_map import Gaussians
+from kineticworld.mapping.stream_map import ObjectMemory
+from kineticworld.mapping.stream_map import StreamingGaussianMap
+from kineticworld.evaluation import qualify_quality
+from kineticworld.evaluation import qualify_dynamic
 
 
 def _box(uid: str, center: list[float], vel: list[float], t_ref: float) -> Boxes:

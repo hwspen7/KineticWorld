@@ -13,17 +13,17 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from reality_view.runtime.pipeline.adaptive import (
+from kineticworld.runtime.pipeline.adaptive import (
     AdaptiveConfig,
     AdaptiveLevel,
     AdaptiveRuntimeController,
     RuntimeControlMode,
 )
-from reality_view.runtime.pipeline.lifecycle import RuntimeLifecycle
-from reality_view.runtime.pipeline.scheduler import DeadlineGeometryScheduler
-from reality_view.runtime.pipeline.scheduler import SchedulerConfig
-from reality_view.runtime.pipeline.telemetry import RuntimeTelemetry
-from reality_view.runtime.pipeline.versioning import SceneVersionManager
+from kineticworld.runtime.pipeline.lifecycle import RuntimeLifecycle
+from kineticworld.runtime.pipeline.scheduler import DeadlineGeometryScheduler
+from kineticworld.runtime.pipeline.scheduler import SchedulerConfig
+from kineticworld.runtime.pipeline.telemetry import RuntimeTelemetry
+from kineticworld.runtime.pipeline.versioning import SceneVersionManager
 
 
 def test_quality_preserving_mode_never_degrades_or_throttles_refine():
@@ -233,11 +233,11 @@ def test_valid_rendered_fps_excludes_black_and_empty_frames():
 def test_p7_new_cuda_kernels_parity_vs_pytorch():
     if not torch.cuda.is_available():
         pytest.skip("CUDA unavailable")
-    from reality_view.rendering.composition.fill import contact_shadows
-    from reality_view.reconstruction.gaussian.oracle import LidarOracleSource
-    from reality_view.reconstruction.gaussian.oracle_boxes import Boxes
-    from reality_view.mapping.stream_map import Gaussians
-    from reality_view.mapping.stream_map import StreamingGaussianMap
+    from kineticworld.rendering.composition.fill import contact_shadows
+    from kineticworld.reconstruction.gaussian.oracle import LidarOracleSource
+    from kineticworld.reconstruction.gaussian.oracle_boxes import Boxes
+    from kineticworld.mapping.stream_map import Gaussians
+    from kineticworld.mapping.stream_map import StreamingGaussianMap
 
     dev = torch.device("cuda")
     torch.manual_seed(7)

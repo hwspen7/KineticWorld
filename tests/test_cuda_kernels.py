@@ -1,4 +1,4 @@
-"""The CUDA kernels (src/reality_view/native/cuda_kernels.py, ports of the Metal kernels) must match the PyTorch fallbacks."""
+"""The CUDA kernels (src/kineticworld/native/cuda_kernels.py, ports of the Metal kernels) must match the PyTorch fallbacks."""
 
 import os
 from pathlib import Path
@@ -13,11 +13,11 @@ LOG = Path(
 
 @pytest.fixture(scope="module")
 def scene():
-    from reality_view.native import cuda_kernels
-    from reality_view.data.harness import ReplayHarness
-    from reality_view.runtime.system.device import pick_device
-    from reality_view.reconstruction.gaussian.oracle import LidarOracleSource
-    from reality_view.mapping.stream_map import StreamingGaussianMap
+    from kineticworld.native import cuda_kernels
+    from kineticworld.data.harness import ReplayHarness
+    from kineticworld.runtime.system.device import pick_device
+    from kineticworld.reconstruction.gaussian.oracle import LidarOracleSource
+    from kineticworld.mapping.stream_map import StreamingGaussianMap
 
     if not torch.cuda.is_available() or not LOG.exists():
         pytest.skip("needs CUDA + AV2 log")
@@ -35,9 +35,9 @@ def scene():
 
 
 def _view(dev, last):
-    from reality_view.geometry.camera import OrbitCamera
-    from reality_view.geometry.camera import intrinsics_from_fov
-    from reality_view.geometry.se3 import se3_inv
+    from kineticworld.geometry.camera import OrbitCamera
+    from kineticworld.geometry.camera import intrinsics_from_fov
+    from kineticworld.geometry.se3 import se3_inv
 
     W, H = 320, 180
     K = torch.tensor(intrinsics_from_fov(W, H, 75), dtype=torch.float32, device=dev)
@@ -46,8 +46,8 @@ def _view(dev, last):
 
 
 def test_render_cuda_matches_torch(scene):
-    from reality_view.rendering.gaussian import raster_torch
-    from reality_view.rendering.gaussian.raster_metal import render
+    from kineticworld.rendering.gaussian import raster_torch
+    from kineticworld.rendering.gaussian.raster_metal import render
 
     dev, last, g = scene
     W, H, K, _, Tcw = _view(dev, last)
@@ -61,11 +61,11 @@ def test_render_cuda_matches_torch(scene):
 
 
 def test_depth_multi_and_retexture_cuda_match_torch(scene, monkeypatch):
-    from reality_view.native import cuda_kernels
-    from reality_view.rendering.composition.projective_texture import TextureViews
-    from reality_view.rendering.composition.projective_texture import _retexture_torch
-    from reality_view.rendering.composition.projective_texture import retexture
-    from reality_view.rendering.gaussian.raster_metal import render
+    from kineticworld.native import cuda_kernels
+    from kineticworld.rendering.composition.projective_texture import TextureViews
+    from kineticworld.rendering.composition.projective_texture import _retexture_torch
+    from kineticworld.rendering.composition.projective_texture import retexture
+    from kineticworld.rendering.gaussian.raster_metal import render
 
     dev, last, g = scene
     W, H, K, Twc, Tcw = _view(dev, last)

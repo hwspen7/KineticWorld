@@ -10,9 +10,9 @@ import numpy as np
 import pytest
 import torch
 
-from reality_view.geometry.camera import intrinsics_from_fov
-from reality_view.geometry.camera import look_at
-from reality_view.mapping.spatial import (
+from kineticworld.geometry.camera import intrinsics_from_fov
+from kineticworld.geometry.camera import look_at
+from kineticworld.mapping.spatial import (
     ChunkKey,
     ChunkSpatialIndex,
     CorruptChunkError,
@@ -392,13 +392,13 @@ def test_p8_10_real_av2_chunked_streaming_save_reload_and_continue(tmp_path):
     if not log_dir.exists() or not torch.cuda.is_available():
         pytest.skip("AV2 log or CUDA unavailable")
 
-    from reality_view.cli import capture as run_live
+    from kineticworld.cli import capture as run_live
 
     world_dir = tmp_path / "av2_p8_world"
     # Session 1: 12 ticks from start_s=0 with spatial_world + spatial_streaming enabled
     cli1 = [
         "--config",
-        "configs/reality_view_av2_16g.yaml",
+        "configs/kineticworld_av2_16g.yaml",
         "--log_path",
         str(log_dir),
         "--headless",
@@ -430,7 +430,7 @@ def test_p8_10_real_av2_chunked_streaming_save_reload_and_continue(tmp_path):
     # Session 2: reload existing .rvworld and continue reconstruction from start_s=2.0!
     cli2 = [
         "--config",
-        "configs/reality_view_av2_16g.yaml",
+        "configs/kineticworld_av2_16g.yaml",
         "--log_path",
         str(log_dir),
         "--headless",

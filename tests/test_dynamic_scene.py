@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 import torch
 
-from reality_view.reconstruction.dynamic import (
+from kineticworld.reconstruction.dynamic import (
     CausalMotionTracker,
     CorruptDynamicRecordError,
     DynamicIdentityRegistry,
@@ -35,19 +35,19 @@ from reality_view.reconstruction.dynamic import (
     wrap_angle_rad,
     yaw_to_rot_np,
 )
-from reality_view.runtime.pipeline.causal import CausalEnforcer
-from reality_view.runtime.pipeline.causal import CausalViolationError
-from reality_view.runtime.pipeline.geometry_worker import GeometryUpdater
-from reality_view.runtime.pipeline.recorder import save_final_world
-from reality_view.runtime.pipeline.types import SceneAddons
-from reality_view.runtime.pipeline.versioning import SceneVersionManager
-from reality_view.mapping.spatial.chunk import ChunkPayload
-from reality_view.mapping.spatial.chunk import SpatialChunkMap
-from reality_view.mapping.spatial.persistence import PersistentWorldStore
-from reality_view.reconstruction.gaussian.oracle_boxes import Boxes
-from reality_view.mapping.stream_map import Gaussians
-from reality_view.mapping.stream_map import ObjectMemory
-from reality_view.mapping.stream_map import StreamingGaussianMap
+from kineticworld.runtime.pipeline.causal import CausalEnforcer
+from kineticworld.runtime.pipeline.causal import CausalViolationError
+from kineticworld.runtime.pipeline.geometry_worker import GeometryUpdater
+from kineticworld.runtime.pipeline.recorder import save_final_world
+from kineticworld.runtime.pipeline.types import SceneAddons
+from kineticworld.runtime.pipeline.versioning import SceneVersionManager
+from kineticworld.mapping.spatial.chunk import ChunkPayload
+from kineticworld.mapping.spatial.chunk import SpatialChunkMap
+from kineticworld.mapping.spatial.persistence import PersistentWorldStore
+from kineticworld.reconstruction.gaussian.oracle_boxes import Boxes
+from kineticworld.mapping.stream_map import Gaussians
+from kineticworld.mapping.stream_map import ObjectMemory
+from kineticworld.mapping.stream_map import StreamingGaussianMap
 
 
 def _box_batch(
@@ -604,9 +604,9 @@ def test_p9_06_nonrigid_transient_budget_decay_and_camera_only_adapter():
             5.5,
         ),
     )
-    from reality_view.runtime.pipeline.causal import CausalInputSnapshot
-    from reality_view.runtime.pipeline.snapshot import MapSnapshot
-    from reality_view.runtime.pipeline.snapshot import SceneSnapshot
+    from kineticworld.runtime.pipeline.causal import CausalInputSnapshot
+    from kineticworld.runtime.pipeline.snapshot import MapSnapshot
+    from kineticworld.runtime.pipeline.snapshot import SceneSnapshot
 
     init_snap_nr = SceneSnapshot(
         scene_version=0,
@@ -671,8 +671,8 @@ def test_p9_07_dynamic_scene_snapshot_concurrent_isolation_and_causality():
     dev = torch.device("cpu")
     gmap = StreamingGaussianMap(dev, max_static=1000)
     gmap.objects = ObjectMemory(dev, max_tracks=3)
-    from reality_view.runtime.pipeline.snapshot import MapSnapshot
-    from reality_view.runtime.pipeline.snapshot import SceneSnapshot
+    from kineticworld.runtime.pipeline.snapshot import MapSnapshot
+    from kineticworld.runtime.pipeline.snapshot import SceneSnapshot
 
     empty_g = Gaussians(
         torch.zeros((0, 3), device=dev),
@@ -753,7 +753,7 @@ def test_p9_07_dynamic_scene_snapshot_concurrent_isolation_and_causality():
     assert not gmap.objects.registry.is_slot_pinned(0, 1)
 
     # Causality check rejects snapshot whose dynamic observation exceeds scene horizon
-    from reality_view.reconstruction.dynamic import TransientSnapshot
+    from kineticworld.reconstruction.dynamic import TransientSnapshot
 
     enforcer = CausalEnforcer()
     bad_dyn = DynamicSceneSnapshot(

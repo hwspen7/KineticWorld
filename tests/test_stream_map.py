@@ -1,8 +1,8 @@
 import torch
 
-from reality_view.rendering.gaussian.raster_torch import render
-from reality_view.mapping.stream_map import Gaussians
-from reality_view.mapping.stream_map import StreamingGaussianMap
+from kineticworld.rendering.gaussian.raster_torch import render
+from kineticworld.mapping.stream_map import Gaussians
+from kineticworld.mapping.stream_map import StreamingGaussianMap
 
 dev = torch.device("cpu")
 
@@ -29,7 +29,7 @@ def test_cull_by_range_and_age():
     assert len(m.static) == 0
 
 
-class _Boxes:  # minimal stand-in for reality_view.reconstruction.gaussian.oracle.Boxes
+class _Boxes:  # minimal stand-in for kineticworld.reconstruction.gaussian.oracle.Boxes
     def __init__(self, c, v, t_ref, deformable=False):
         self.uuids = ["a"]
         self.c = torch.tensor([c], dtype=torch.float32)
@@ -100,7 +100,7 @@ def test_fusion_requires_repeated_agreement():
 
 
 def test_symmetry_completes_unseen_side_only():
-    from reality_view.mapping.stream_map import ObjectMemory
+    from kineticworld.mapping.stream_map import ObjectMemory
 
     om = ObjectMemory(dev)
     b = _Boxes([0, 0, 0], [0, 0, 0], 0.0)

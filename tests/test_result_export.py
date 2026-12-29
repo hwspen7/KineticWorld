@@ -5,8 +5,8 @@ import shutil, subprocess, tempfile, types, unittest
 from unittest.mock import patch
 import numpy as np
 from PIL import Image
-from reality_view.export import results as e
-from reality_view.export import scene_renderer as engine
+from kineticworld.export import results as e
+from kineticworld.export import scene_renderer as engine
 
 
 class DummyRenderer:
@@ -180,7 +180,7 @@ class ExportTests(unittest.TestCase):
                 e.reframe_one(f)
 
     def test_http_gallery_native_api_and_range(self):
-        from reality_view.export.local_preview import make_server
+        from kineticworld.export.local_preview import make_server
         import threading, json, urllib.request
 
         with tempfile.TemporaryDirectory() as td:
@@ -296,9 +296,9 @@ class ExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
             repo = base / "repo"
-            (repo / "src/reality_view/cli").mkdir(parents=True)
+            (repo / "src/kineticworld/cli").mkdir(parents=True)
             (repo / "runs").mkdir()
-            (repo / "src/reality_view/cli/capture.py").write_text("# runner")
+            (repo / "src/kineticworld/cli/capture.py").write_text("# runner")
             config = base / "config.yaml"
             config.write_text("{}")
             log = base / "log"
@@ -352,7 +352,7 @@ class PureTests(unittest.TestCase):
             self.assertLess(cam["distance"], 500)
 
     def test_interactive_native_calls_all_geometry(self):
-        from reality_view.export.local_preview import Preview
+        from kineticworld.export.local_preview import Preview
 
         class Inspect(DummyRenderer):
             def render(self, parts, T, w, h, **opts):
@@ -394,9 +394,9 @@ class PureTests(unittest.TestCase):
 
 class CinematicCameraTests(unittest.TestCase):
     def test_atlas_cross_stays_large_and_in_frame_despite_floaters(self):
-        from reality_view.export.camera import atlas_plan
-        from reality_view.export.camera import composition_support
-        from reality_view.export.camera import orientation
+        from kineticworld.export.camera import atlas_plan
+        from kineticworld.export.camera import composition_support
+        from kineticworld.export.camera import orientation
 
         rng = np.random.default_rng(42)
         horizontal = np.column_stack(
@@ -445,7 +445,7 @@ class CinematicCameraTests(unittest.TestCase):
             )
 
     def test_replay_smooth_camera_anticipates_checkpoint_growth(self):
-        from reality_view.export.camera import replay_plan
+        from kineticworld.export.camera import replay_plan
 
         rng = np.random.default_rng(12)
         maps = []

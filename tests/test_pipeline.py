@@ -16,13 +16,13 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
-from reality_view.rendering.composition.fill import ground_fill
-from reality_view.rendering.composition.vehicle_completion import VehicleCompletion
-from reality_view.geometry.camera import look_at
-from reality_view.geometry.camera import pixel_rays_torch
-from reality_view.rendering.refinement.base import Refiner
-from reality_view.rendering.refinement.base import blend_observed
-from reality_view.runtime.pipeline import (
+from kineticworld.rendering.composition.fill import ground_fill
+from kineticworld.rendering.composition.vehicle_completion import VehicleCompletion
+from kineticworld.geometry.camera import look_at
+from kineticworld.geometry.camera import pixel_rays_torch
+from kineticworld.rendering.refinement.base import Refiner
+from kineticworld.rendering.refinement.base import blend_observed
+from kineticworld.runtime.pipeline import (
     AsyncGeoBuffer,
     CameraController,
     FrameContext,
@@ -38,23 +38,23 @@ from reality_view.runtime.pipeline import (
     save_training_pair,
     step_geo_scheduler,
 )
-from reality_view.runtime.pipeline.composer import RenderState
-from reality_view.runtime.system.profiler import Profiler
-from reality_view.reconstruction.gaussian.base import GeometrySource
-from reality_view.reconstruction.gaussian.camera_source import CameraOnlySource
-from reality_view.reconstruction.gaussian.oracle import LidarOracleSource
-from reality_view.reconstruction.gaussian.oracle_boxes import Boxes
-from reality_view.reconstruction.gaussian.oracle_ops import BIG
-from reality_view.rendering.gaussian.raster_torch import RenderOut
-from reality_view.mapping.stream_map import Gaussians
-from reality_view.cli import capture as run_live
+from kineticworld.runtime.pipeline.composer import RenderState
+from kineticworld.runtime.system.profiler import Profiler
+from kineticworld.reconstruction.gaussian.base import GeometrySource
+from kineticworld.reconstruction.gaussian.camera_source import CameraOnlySource
+from kineticworld.reconstruction.gaussian.oracle import LidarOracleSource
+from kineticworld.reconstruction.gaussian.oracle_boxes import Boxes
+from kineticworld.reconstruction.gaussian.oracle_ops import BIG
+from kineticworld.rendering.gaussian.raster_torch import RenderOut
+from kineticworld.mapping.stream_map import Gaussians
+from kineticworld.cli import capture as run_live
 
 REPO = Path(__file__).resolve().parents[1]
 
 
 def test_run_live_parse_args_defaults_and_all_21_flags():
     defaults = run_live.parse_args([])
-    assert defaults.config == "configs/reality_view_av2.yaml"
+    assert defaults.config == "configs/kineticworld_av2.yaml"
     assert defaults.log_path is None
     assert defaults.speed is None
     assert defaults.headless is False
@@ -80,7 +80,7 @@ def test_run_live_parse_args_defaults_and_all_21_flags():
     parsed = run_live.parse_args(
         [
             "--config",
-            "configs/reality_view_av2_light.yaml",
+            "configs/kineticworld_av2_light.yaml",
             "--log_path",
             "/tmp/av2",
             "--speed",
@@ -119,7 +119,7 @@ def test_run_live_parse_args_defaults_and_all_21_flags():
             "--tour",
         ]
     )
-    assert parsed.config == "configs/reality_view_av2_light.yaml"
+    assert parsed.config == "configs/kineticworld_av2_light.yaml"
     assert parsed.log_path == "/tmp/av2"
     assert parsed.speed == 1.5
     assert parsed.headless is True
@@ -149,29 +149,29 @@ def test_geometry_source_protocol_consistency():
 
     sources = [
         (
-            "reality_view.reconstruction.gaussian.oracle",
+            "kineticworld.reconstruction.gaussian.oracle",
             "LidarOracleSource",
-            "src/reality_view/reconstruction/gaussian/oracle.py",
+            "src/kineticworld/reconstruction/gaussian/oracle.py",
         ),
         (
-            "reality_view.reconstruction.gaussian.da3_source",
+            "kineticworld.reconstruction.gaussian.da3_source",
             "DA3Source",
-            "src/reality_view/reconstruction/gaussian/da3_source.py",
+            "src/kineticworld/reconstruction/gaussian/da3_source.py",
         ),
         (
-            "reality_view.reconstruction.gaussian.mapanything_source",
+            "kineticworld.reconstruction.gaussian.mapanything_source",
             "MapAnythingSource",
-            "src/reality_view/reconstruction/gaussian/mapanything_source.py",
+            "src/kineticworld/reconstruction/gaussian/mapanything_source.py",
         ),
         (
-            "reality_view.reconstruction.gaussian.camera_source",
+            "kineticworld.reconstruction.gaussian.camera_source",
             "CameraOnlySource",
-            "src/reality_view/reconstruction/gaussian/camera_source.py",
+            "src/kineticworld/reconstruction/gaussian/camera_source.py",
         ),
         (
-            "reality_view.experimental.learned_source",
+            "kineticworld.experimental.learned_source",
             "LearnedGeometrySource",
-            "src/reality_view/experimental/learned_source.py",
+            "src/kineticworld/experimental/learned_source.py",
         ),
     ]
     required_attrs = {"stride", "max_range", "shadow_margin", "last_views", "started_moving"}
@@ -225,11 +225,11 @@ def test_refiner_protocol_consistency():
     assert isinstance(_DummyRefiner(), Refiner)
 
     refiners = [
-        ("reality_view.rendering.refinement.difix_refiner", "DifixRefiner"),
-        ("reality_view.experimental.rv_fixer", "RVFixer"),
-        ("reality_view.rendering.refinement.rv_fix", "RVFixRefiner"),
-        ("reality_view.experimental.rv_repair", "RVRepairRefiner"),
-        ("reality_view.experimental.diffusion_refine", "DiffusionRefiner"),
+        ("kineticworld.rendering.refinement.difix_refiner", "DifixRefiner"),
+        ("kineticworld.experimental.rv_fixer", "RVFixer"),
+        ("kineticworld.rendering.refinement.rv_fix", "RVFixRefiner"),
+        ("kineticworld.experimental.rv_repair", "RVRepairRefiner"),
+        ("kineticworld.experimental.diffusion_refine", "DiffusionRefiner"),
     ]
     for mod_name, cls_name in refiners:
         cls = getattr(importlib.import_module(mod_name), cls_name)
@@ -851,11 +851,11 @@ def test_rv_legacy_lazy_imports():
     saved = {
         k: sys.modules.pop(k)
         for k in list(sys.modules)
-        if k == "reality_view.experimental" or k.startswith("reality_view.experimental.")
+        if k == "kineticworld.experimental" or k.startswith("kineticworld.experimental.")
     }
     try:
-        legacy = importlib.import_module("reality_view.experimental")
-        assert not any(k.startswith("reality_view.experimental.") for k in sys.modules)
+        legacy = importlib.import_module("kineticworld.experimental")
+        assert not any(k.startswith("kineticworld.experimental.") for k in sys.modules)
         expected = {
             "ContextPainter",
             "DiffusionRefiner",
@@ -878,6 +878,6 @@ def test_rv_legacy_lazy_imports():
             pass
     finally:
         for k in list(sys.modules):
-            if k == "reality_view.experimental" or k.startswith("reality_view.experimental."):
+            if k == "kineticworld.experimental" or k.startswith("kineticworld.experimental."):
                 sys.modules.pop(k, None)
         sys.modules.update(saved)

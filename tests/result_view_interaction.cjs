@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const path=require('path');
-const code=fs.readFileSync(path.join(__dirname,'../src/reality_view/export/local_preview.py'),'utf8').split('<script>')[1].split('</script>')[0];
+const code=fs.readFileSync(path.join(__dirname,'../src/kineticworld/export/local_preview.py'),'utf8').split('<script>')[1].split('</script>')[0];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function test(mode){
  const requests=[],elems={};

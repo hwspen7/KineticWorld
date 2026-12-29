@@ -34,15 +34,15 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from reality_view.rendering.composition.ground_mosaic import GroundMosaic
-from reality_view.rendering.composition.projective_texture import TextureMemory
-from reality_view.rendering.composition.projective_texture import TextureViews
-from reality_view.rendering.composition.sky_panorama import SkyPanorama
-from reality_view.rendering.composition.vehicle_completion import VehicleCompletion
-from reality_view.data.harness import FrameSet
-from reality_view.data.harness import ReplayHarness
-from reality_view.geometry.se3 import se3_inv
-from reality_view.runtime.pipeline import (
+from kineticworld.rendering.composition.ground_mosaic import GroundMosaic
+from kineticworld.rendering.composition.projective_texture import TextureMemory
+from kineticworld.rendering.composition.projective_texture import TextureViews
+from kineticworld.rendering.composition.sky_panorama import SkyPanorama
+from kineticworld.rendering.composition.vehicle_completion import VehicleCompletion
+from kineticworld.data.harness import FrameSet
+from kineticworld.data.harness import ReplayHarness
+from kineticworld.geometry.se3 import se3_inv
+from kineticworld.runtime.pipeline import (
     CausalEnforcer,
     CausalInputSnapshot,
     CausalViolationError,
@@ -63,14 +63,14 @@ from reality_view.runtime.pipeline import (
     SchedulerConfig,
     SchedulerPolicy,
 )
-from reality_view.runtime.pipeline.causal import CausalDataView
-from reality_view.runtime.pipeline.snapshot import GroundMosaicSnapshot
-from reality_view.runtime.pipeline.snapshot import SkyPanoramaSnapshot
-from reality_view.runtime.pipeline.snapshot import VehicleBoxesSnapshot
-from reality_view.runtime.pipeline.snapshot import validate_scene_snapshot
-from reality_view.runtime.system.profiler import Profiler
-from reality_view.mapping.stream_map import Gaussians
-from reality_view.mapping.stream_map import StreamingGaussianMap
+from kineticworld.runtime.pipeline.causal import CausalDataView
+from kineticworld.runtime.pipeline.snapshot import GroundMosaicSnapshot
+from kineticworld.runtime.pipeline.snapshot import SkyPanoramaSnapshot
+from kineticworld.runtime.pipeline.snapshot import VehicleBoxesSnapshot
+from kineticworld.runtime.pipeline.snapshot import validate_scene_snapshot
+from kineticworld.runtime.system.profiler import Profiler
+from kineticworld.mapping.stream_map import Gaussians
+from kineticworld.mapping.stream_map import StreamingGaussianMap
 
 LOG = Path(os.environ.get("RV_TEST_LOG", ""))
 
@@ -197,7 +197,7 @@ def test_p6_1_r01_input_immutability_and_df_cache_isolation():
 
 
 def test_p6_1_r02_strict_scene_isolation_no_mutable_fallback():
-    from reality_view.cli.capture import _prepare_frame_gaussians
+    from kineticworld.cli.capture import _prepare_frame_gaussians
 
     dev = torch.device("cpu")
     gmap = StreamingGaussianMap(dev)
@@ -696,12 +696,12 @@ def test_p6_1_r07_recorder_fault_isolation_and_nonzero_exit(tmp_path):
     assert rec.recording_failed
     rec.close()
 
-    # 2. Real subprocess execution of src/reality_view/cli/capture.py must exit non-zero on fatal failure
+    # 2. Real subprocess execution of src/kineticworld/cli/capture.py must exit non-zero on fatal failure
     repo = Path(__file__).resolve().parents[1]
     proc = subprocess.run(
         [
             sys.executable,
-            "src/reality_view/cli/capture.py",
+            "src/kineticworld/cli/capture.py",
             "--config",
             "configs/nonexistent_fatal_check.yaml",
             "--headless",
@@ -894,8 +894,8 @@ def test_p6_1_r10_bounded_shutdown_isolates_blocked_worker():
 def test_p6_1_r11_cuda_kernels_native_stream_and_lease_lifecycle():
     if not torch.cuda.is_available():
         pytest.skip("CUDA device not available")
-    from reality_view.native import cuda_kernels
-    from reality_view.rendering.gaussian.raster_metal import render
+    from kineticworld.native import cuda_kernels
+    from kineticworld.rendering.gaussian.raster_metal import render
 
     dev = torch.device("cuda")
     assert cuda_kernels.available(
